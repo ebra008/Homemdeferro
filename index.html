@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b10">
+<title>STARK INDUSTRIES — Hall of Armor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&family=Orbitron:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Stark Industries início">
+      <span class="brand-mark">S</span>
+      <span><strong>STARK INDUSTRIES</strong><small>ADVANCED SYSTEMS DIVISION</small></span>
+    </a>
+    <div class="topbar-center"><span class="live-dot"></span> EXHIBITION SYSTEM <b>ONLINE</b></div>
+    <button class="sound-toggle" id="resetView" type="button"><span>↺</span> RESET VIEW</button>
+  </header>
+
+  <main>
+    <section class="hero-copy">
+      <p class="eyebrow">TONY STARK / PRIVATE COLLECTION</p>
+      <h1>HALL OF <em>ARMOR</em></h1>
+      <p class="lead">Cada armadura conta uma parte da história.<br>Explore a coleção e descubra onde cada Mark entrou em ação.</p>
+      <div class="hero-meta"><span>01 — 07</span><i></i><span>INTERACTIVE ARCHIVE</span></div>
+    </section>
+
+    <section class="gallery" aria-label="Galeria 3D de armaduras">
+      <div class="gallery-frame">
+        <div class="frame-corner c1"></div><div class="frame-corner c2"></div>
+        <div class="frame-corner c3"></div><div class="frame-corner c4"></div>
+        <div id="three-stage"></div>
+        <div class="gallery-vignette"></div>
+        <div class="gallery-topline"><span>STARK EXPO / LEVEL 07</span><span>CAMERA <b id="cameraState">01</b></span></div>
+        <div class="gallery-bottomline"><span>DRAG TO LOOK AROUND</span><span>SCROLL TO ZOOM</span></div>
+        <div id="hotspot-layer" aria-label="Selecionar armadura"></div>
+        <div class="scanline"></div>
+      </div>
+      <div class="gallery-caption">
+        <span><i class="gold-dot"></i> HOLOGRAPHIC DISPLAY CHAMBER</span>
+        <span>SELECT AN ARMOR TO ACCESS ITS RECORD</span>
+      </div>
+    </section>
+
+    <section class="collection-strip">
+      <div class="strip-heading"><span>ARMOR INDEX</span><small>SELECT A MARK</small></div>
+      <div class="armor-index" id="armorIndex"></div>
+    </section>
+  </main>
+
+  <footer><span>STARK INDUSTRIES © 2019</span><span>DESIGNED FOR THE FUTURE.</span><span>UNOFFICIAL FAN EXPERIENCE</span></footer>
+</div>
+
+<div class="modal-backdrop" id="filmModal" aria-hidden="true">
+  <article class="film-panel" role="dialog" aria-modal="true" aria-labelledby="filmTitle">
+    <button class="modal-close" id="closeModal" aria-label="Fechar">×</button>
+    <div class="film-poster-wrap"><img id="filmPoster" src="" alt="Pôster do filme"><div class="poster-shade"></div><span class="poster-label">STARK ARCHIVE</span></div>
+    <div class="film-info">
+      <p class="eyebrow">ARMOR RECORD / CINEMATIC FILE</p>
+      <p class="film-mark" id="filmMark">MARK III</p>
+      <h2 id="filmTitle">IRON MAN</h2>
+      <div class="film-year" id="filmYear">2008 <span>•</span> MARVEL STUDIOS</div>
+      <div class="gold-rule"></div>
+      <h3>MISSION BRIEFING</h3>
+      <p class="synopsis" id="filmSynopsis"></p>
+      <div class="film-actions"><a id="filmLink" href="#" target="_blank" rel="noopener">FILM DETAILS <span>↗</span></a><button id="backToGallery">BACK TO GALLERY</button></div>
+    </div>
+  </article>
+</div>
+<div class="toast" id="toast">ARQUIVO CARREGADO</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
